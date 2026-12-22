@@ -1,0 +1,178 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/studio/index"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FFFCF4"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "subpackages": [
+    {
+      "name": "cover-art",
+      "root": "cover-art",
+      "pages": [
+        "pages/blank/index"
+      ]
+    },
+    {
+      "name": "style-illustration",
+      "root": "style-illustration",
+      "pages": [
+        "pages/blank/index"
+      ]
+    },
+    {
+      "name": "style-pixel",
+      "root": "style-pixel",
+      "pages": [
+        "pages/blank/index"
+      ]
+    },
+    {
+      "name": "sample-photo",
+      "root": "sample-photo",
+      "pages": [
+        "pages/blank/index"
+      ]
+    },
+    {
+      "name": "caption-font",
+      "root": "caption-font",
+      "pages": [
+        "pages/blank/index"
+      ]
+    },
+    {
+      "name": "style-crayon",
+      "root": "style-crayon",
+      "pages": [
+        "pages/blank/index"
+      ]
+    },
+    {
+      "name": "style-flat",
+      "root": "style-flat",
+      "pages": [
+        "pages/blank/index"
+      ]
+    },
+    {
+      "name": "sample-dog",
+      "root": "sample-dog",
+      "pages": [
+        "pages/blank/index"
+      ]
+    },
+    {
+      "name": "dog-illustration",
+      "root": "dog-illustration",
+      "pages": [
+        "pages/blank/index"
+      ]
+    },
+    {
+      "name": "dog-pixel",
+      "root": "dog-pixel",
+      "pages": [
+        "pages/blank/index"
+      ]
+    },
+    {
+      "name": "dog-crayon",
+      "root": "dog-crayon",
+      "pages": [
+        "pages/blank/index"
+      ]
+    },
+    {
+      "name": "dog-flat",
+      "root": "dog-flat",
+      "pages": [
+        "pages/blank/index"
+      ]
+    },
+    {
+      "name": "sample-bird",
+      "root": "sample-bird",
+      "pages": [
+        "pages/blank/index"
+      ]
+    },
+    {
+      "name": "bird-illustration",
+      "root": "bird-illustration",
+      "pages": [
+        "pages/blank/index"
+      ]
+    },
+    {
+      "name": "bird-pixel",
+      "root": "bird-pixel",
+      "pages": [
+        "pages/blank/index"
+      ]
+    },
+    {
+      "name": "bird-crayon",
+      "root": "bird-crayon",
+      "pages": [
+        "pages/blank/index"
+      ]
+    },
+    {
+      "name": "bird-flat",
+      "root": "bird-flat",
+      "pages": [
+        "pages/blank/index"
+      ]
+    },
+    {
+      "name": "sample-exotic",
+      "root": "sample-exotic",
+      "pages": [
+        "pages/blank/index"
+      ]
+    },
+    {
+      "name": "exotic-illustration",
+      "root": "exotic-illustration",
+      "pages": [
+        "pages/blank/index"
+      ]
+    },
+    {
+      "name": "exotic-pixel",
+      "root": "exotic-pixel",
+      "pages": [
+        "pages/blank/index"
+      ]
+    },
+    {
+      "name": "exotic-crayon",
+      "root": "exotic-crayon",
+      "pages": [
+        "pages/blank/index"
+      ]
+    },
+    {
+      "name": "exotic-flat",
+      "root": "exotic-flat",
+      "pages": [
+        "pages/blank/index"
+      ]
+    }
+  ],
+  "preloadRule": {
+    "pages/home/index": {
+      "network": "all",
+      "packages": [
+        "cover-art"
+      ]
+    }
+  }
+}

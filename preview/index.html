@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffcf4">
+<title>Petpet · 宠物表情工坊</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="ui/paw.svg">
+</head>
+<body>
+<main class="device" aria-label="Petpet 宠物表情工坊">
+  <div id="app"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</main>
+<input id="background-upload" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+<input id="upload" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+<dialog aria-labelledby="info-title" id="info">
+  <button class="round close" data-do="close" aria-label="关闭">×</button>
+  <img class="info-paw" src="ui/paw.svg" alt="">
+  <h2 id="info-title">关于体验版</h2>
+  <p>选一只宠物，试试它的四种画风、十种姿势和六种心情。配好字后，可以保存单张 PNG，也可以把最多六张表情打包带走。</p>
+  <p>四只宠物的形象已由 AI 提前制作。新照片只在当前设备上预览，暂时无法实时生成卡通形象。</p>
+  <button class="primary" data-do="close">知道了</button>
+</dialog>
+<script src="../miniprogram/vendor/opentype.js"></script>
+<script src="../miniprogram/utils/caption-type.js"></script>
+<script src="../miniprogram/utils/studio.js"></script>
+<script src="../miniprogram/utils/atlas-data.js"></script>
+<script src="../miniprogram/utils/dog-atlas-data.js"></script>
+<script src="../miniprogram/utils/bird-atlas-data.js"></script>
+<script src="../miniprogram/utils/exotic-atlas-data.js"></script>
+<script src="../miniprogram/utils/pet-atlas.js"></script>
+<script src="jszip.min.js"></script>
+<script src="../miniprogram/utils/cover-motion.js"></script>
+<script src="cover-player.js"></script>
+<script src="pet-sound.js"></script>
+<script src="backdrop.js"></script>
+<script src="studio-ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

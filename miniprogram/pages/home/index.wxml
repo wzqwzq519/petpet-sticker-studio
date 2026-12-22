@@ -1,0 +1,8 @@
+<view class="cover" style="height:{{coverHeight}}px;width:{{coverWidth}}px;margin:auto">
+  <canvas id="coverCanvas" type="2d" class="cover-canvas" style="height:{{coverHeight}}px"/>
+  <image wx:if="{{fallback}}" class="fallback" src="/assets/cover-static.png" mode="widthFix"/>
+  <button disabled="{{!ready || entering}}" class="entry static" hover-class="entry-pressed" hover-stay-time="100" data-mode="static" bindtap="enter" aria-label="开始制作"/>
+  <view class="utilities">
+    <button class="sound {{soundOn ? 'on' : ''}}" hover-class="pressed" bindtap="toggleSound" aria-label="{{soundOn ? '关闭音效' : '打开音效'}}">♪ 音效{{soundOn ? '开' : '关'}}</button>
+  </view>
+</view>

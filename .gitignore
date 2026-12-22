@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+node_modules/
+__pycache__/
+*.pyc
+dist/
+Petpet-离线体验版.html
+project.private.config.json
+.env
+.env.*
+*.pem
+*.key
+*.log

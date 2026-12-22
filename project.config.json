@@ -1,0 +1,12 @@
+{
+  "description": "Petpet 宠物表情工坊",
+  "miniprogramRoot": "miniprogram/",
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "petpet-studio",
+  "setting": {
+    "es6": true,
+    "minified": true,
+    "urlCheck": true
+  }
+}

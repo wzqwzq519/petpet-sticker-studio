@@ -1,0 +1,207 @@
+<view class="screen step-{{step}}" style="padding-top:{{topInset}}px">
+  <view aria-hidden="{{!!transition}}" class="studio-body">
+  <view class="nav">
+    <button class="back" bindtap="back" disabled="{{busy}}" aria-label="返回上一步">‹</button>
+    <button class="audio {{soundOn ? 'audio-on' : ''}}" bindtap="toggleSound" aria-label="{{soundOn ? '关闭音效' : '打开音效'}}">♪ {{soundOn ? '音效开' : '音效关'}}</button>
+    <view class="brand-art"><image src="/assets/cover.png" mode="widthFix"/></view>
+  </view>
+  <view class="steps">
+    <view wx:for="{{stepLabels}}" wx:key="*this" class="step {{step === index+1 ? 'active' : ''}} {{step > index+1 ? 'done' : ''}}">
+      <text class="number">{{step > index+1 ? '✓' : index+1}}</text><text>{{item}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{step === 1}}" class="step-heading enter">
+    <image class="photo-heading-art" src="/assets/photo-heading.png" mode="aspectFit" aria-label="从它的日常开始"/>
+    <text class="subtitle">一张照片，留下它独有的小模样。</text>
+  </view>
+  <view wx:elif="{{step === 2}}" class="step-heading enter">
+    <image class="style-heading-art" src="/assets/style-heading.png" mode="aspectFit" aria-label="选择最喜欢的风格吧！"/>
+  </view>
+  <view wx:if="{{step === 2}}" class="identity-strip enter">
+    <image src="{{photoPath}}" mode="aspectFill" aria-label="原始照片"/>
+    <button bindtap="back" disabled="{{busy}}">换一张</button>
+  </view>
+  <view wx:if="{{step === 3}}" class="editor-meta enter">
+    <view><text class="pet-name">{{sampleName}}</text><text class="dot">·</text>{{styleName}}</view>
+    <button bindtap="character">更换画风 ↗</button>
+  </view>
+
+  <view class="stage {{step === 3 &amp;&amp; pop ? 'pop' : ''}} {{background === 'transparent' &amp;&amp; !backgroundPhoto &amp;&amp; step === 3 ? 'blank-grid' : ''}}" hidden="{{step === 4 || (step === 2 &amp;&amp; source !== 'reference')}}">
+    <canvas id="main" type="2d" class="canvas {{step !== 3 &amp;&amp; pop ? 'pop' : ''}}" bindtouchstart="touchStart" catchtouchmove="touchMove" bindtouchend="touchEnd" bindtouchcancel="touchEnd"/>
+    <button wx:if="{{step === 1 &amp;&amp; !photoPath}}" class="upload-empty" bindtap="choosePhoto" aria-label="上传宠物照片">
+      <text class="plus">＋</text><view>选择一张宠物照片</view><view class="hint">脸部、花纹清楚，带日常背景也没关系</view>
+    </button>
+    <text wx:if="{{step === 1 &amp;&amp; photoPath}}" class="sample-tag">{{source === 'reference' ? sampleName + '参考照片' : '你的照片'}}</text>
+    <button wx:if="{{step === 1 &amp;&amp; photoPath}}" class="change-photo" bindtap="choosePhoto">更换照片</button>
+    <button wx:if="{{step === 2 &amp;&amp; source === 'reference'}}" class="compare-photo" bindtap="comparePhoto" disabled="{{busy}}">{{showOriginal ? '看卡通' : '看原图'}}</button>
+  </view>
+  <view wx:if="{{step === 1}}" class="photo-tools enter">
+    <view class="sample-label">使用参考照片体验</view>
+    <view wx:if="{{source === 'photo'}}" class="hint">新照片仅可预览，选一张参考照片就能体验卡通搭配。</view>
+    <view class="sample-row">
+      <button wx:for="{{samples}}" wx:key="id" data-sample="{{item.id}}" bindtap="useReference" disabled="{{busy}}" class="sample {{sample === item.id &amp;&amp; source === 'reference' ? 'on' : ''}}">
+        <image wx:if="{{item.loaded}}" src="{{item.photo}}" mode="aspectFill"/>
+        <view wx:else class="sample-placeholder">♪</view>
+        <text>{{item.name}}</text>
+      </button>
+    </view>
+    <button class="primary" bindtap="character" disabled="{{busy || !photoPath}}">{{source === 'photo' ? '查看照片预览' : '下一步，看看它的形象 →'}}</button>
+  </view>
+  <view wx:if="{{step === 2}}" class="style-panel enter">
+    <block wx:if="{{source === 'reference'}}">
+      <view class="style-grid">
+        <button wx:for="{{styleOptions}}" wx:key="id" class="style-option {{style === item.id ? 'on' : ''}}" bindtap="chooseStyle" data-id="{{item.id}}">
+          <view class="style-thumb sprite-thumb" style="background:{{item.color}}"><image wx:if="{{item.loaded}}" src="{{item.image}}" style="{{item.imageStyle}}" mode="scaleToFill"/></view>
+          <view>{{item.name}}</view>
+        </button>
+      </view>
+      <button class="primary" bindtap="edit" disabled="{{busy || !ready}}">选好啦，去搭配表情 →</button>
+    </block>
+    <block wx:else>
+      <view class="pending-art">专属形象 · 等待接入<text>目前还不能为新照片实时生成形象。可以返回选图，选择四个预先做好的案例体验。</text></view>
+      <button class="primary" bindtap="back">返回选择参考照片</button>
+    </block>
+  </view>
+
+  <view wx:if="{{step === 3}}" class="workshop enter">
+    <view class="tray">
+      <view class="tabs">
+        <button wx:for="{{tabs}}" wx:key="*this" class="tab {{tab === index ? 'chosen' : ''}}" data-index="{{index}}" bindtap="chooseTab">{{item}}</button>
+        <view class="tab-mark" style="transform:translateX({{tab * 100}}%)"><view/></view>
+      </view>
+      <scroll-view wx:if="{{tab === 0}}" class="option-rail enter" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}" scroll-left="{{railOffset}}" data-rail="0" bindscroll="rememberRail" bindtouchstart="railStart" bindtouchmove="railMove" aria-label="左右滑动选择姿势">
+        <view class="option-row" style="width:{{poseOptions.length * 138 + 24}}rpx">
+          <button wx:for="{{poseOptions}}" wx:key="id" class="option {{pose === item.id ? 'active-option' : ''}}" hover-class="option-press" hover-start-time="65" aria-label="{{item.name}}{{pose === item.id ? '，已选中' : ''}}" data-id="{{item.id}}" bindtap="choosePose">
+            <view class="option-thumb sprite-thumb"><image src="{{item.image}}" style="{{item.imageStyle}}" mode="scaleToFill"/></view>
+            <text class="sticker-name">{{item.name}}</text>
+          </button>
+        </view>
+      </scroll-view>
+      <scroll-view wx:elif="{{tab === 1}}" class="option-rail enter" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}" scroll-left="{{railOffset}}" data-rail="1" bindscroll="rememberRail" bindtouchstart="railStart" bindtouchmove="railMove" aria-label="左右滑动选择心情">
+        <view class="option-row" style="width:{{emotions.length * 138 + 24}}rpx">
+          <button wx:for="{{emotions}}" wx:key="id" class="option {{emotion === item.id ? 'active-option' : ''}}" hover-class="option-press" hover-start-time="65" aria-label="{{item.name}}{{emotion === item.id ? '，已选中' : ''}}" data-key="emotion" data-value="{{item.id}}" bindtap="choose">
+            <view class="option-thumb sprite-thumb"><image src="{{item.image}}" style="{{item.imageStyle}}" mode="scaleToFill"/></view>
+            <text class="sticker-name">{{item.name}}</text>
+          </button>
+        </view>
+      </scroll-view>
+      <view wx:elif="{{tab === 2}}" class="panel caption-panel enter">
+        <view class="caption-row"><input class="caption-input" value="{{caption}}" maxlength="24" bindinput="inputCaption" placeholder="写一句有趣的话…" confirm-type="done"/><text>{{caption.length}}/24</text></view>
+        <view class="phrases"><button wx:for="{{phrases}}" wx:key="*this" class="chip {{caption === item ? 'on' : ''}}" data-text="{{item}}" bindtap="choosePhrase">{{item}}</button></view>
+        <view class="control"><text>字号</text><slider min="28" max="86" value="{{fontSize}}" block-size="16" activeColor="{{accent}}" data-key="fontSize" bindchanging="slide" bindchange="slide"/><text>{{fontSize}}</text></view>
+        <view class="control"><text>倾斜</text><slider min="-25" max="25" value="{{angle}}" block-size="16" activeColor="{{accent}}" data-key="angle" bindchanging="slide" bindchange="slide"/><text>{{angle}}°</text></view>
+        <view class="guide">在画布上拖动文字，调整位置</view>
+      </view>
+      <view wx:else class="panel settings-panel enter">
+        <view class="color-title">
+          <button class="palette-target {{!pickerBackground ? 'target-on' : ''}}" bindtap="switchPalette" data-target="text">
+            <view class="color-preview" style="background-color:{{color}}"/>文字颜色
+          </button>
+          <view wx:if="{{pickerBackground}}" class="palette-target target-on"><view class="color-preview" style="background-color:{{customBackground}}"/>背景颜色</view>
+          <input value="{{colorHex}}" maxlength="7" aria-label="{{pickerBackground ? '自定义背景色值' : '文字颜色值'}}" bindinput="colorHexInput" bindblur="colorHexBlur" confirm-type="done"/>
+        </view>
+        <view id="color-plane" class="color-plane" style="background-color:{{colorHueBase}}" catchtouchstart="colorPlaneStart" catchtouchmove="colorPlaneMove" bindtouchend="colorPlaneEnd" bindtouchcancel="colorPlaneEnd">
+          <view class="color-cursor" style="left:{{colorS}}%;top:{{100-colorV}}%"/>
+        </view>
+        <slider class="color-hue" min="0" max="360" value="{{colorHue}}" activeColor="transparent" backgroundColor="transparent" block-size="16" bindchanging="colorHueChange" bindchange="colorHueChange" aria-label="色相"/>
+        <view class="swatch-row" wx:if="{{!pickerBackground}}">
+          <view class="swatches"><button wx:for="{{colors}}" wx:key="*this" class="swatch {{color === item ? 'selected' : ''}}" style="background:{{item}}" data-key="color" data-value="{{item}}" bindtap="choose" aria-label="文字颜色 {{item}}"/></view>
+          <text>白色描边</text><switch checked="{{outline}}" color="#ef7324" data-key="outline" bindchange="toggle"/>
+        </view>
+        <view class="background-heading">表情背景</view>
+        <view class="background-list">
+          <button wx:for="{{backgroundNames}}" wx:key="*this" class="bg-choice {{backgroundIndex === index ? 'bg-on' : ''}}" data-index="{{index}}" bindtap="chooseBackground">
+            <view class="bg-swatch {{backgrounds[index] === 'transparent' ? 'blank-grid' : ''}}" style="background-color:{{backgrounds[index]}}"/>{{item}}
+          </button>
+          <button class="bg-choice {{backgroundIndex === backgrounds.length ? 'bg-on' : ''}}" bindtap="switchPalette" data-target="background" aria-label="自定义背景颜色">
+            <view class="bg-swatch bg-tint" style="{{backgroundIndex === backgrounds.length ? 'background:'+customBackground : ''}}">{{backgroundIndex === backgrounds.length ? '' : '＋'}}</view>调色
+          </button>
+          <button class="bg-choice {{backgroundPhoto ? 'bg-on' : ''}}" bindtap="chooseBackgroundPhoto" disabled="{{busy}}" aria-label="{{backgroundPhoto ? '更换背景图片' : '上传背景图片'}}">
+            <view class="bg-swatch bg-upload"><image wx:if="{{backgroundPhoto}}" src="{{backgroundPhoto}}" mode="aspectFill"/><view wx:else class="landscape"/></view>{{backgroundPhoto ? '换图片' : '上传图片'}}
+          </button>
+        </view>
+        <view class="photo-background-row">
+          <button wx:if="{{lastBackgroundPhoto &amp;&amp; !backgroundPhoto}}" class="background-thumbnail" bindtap="reuseBackgroundPhoto" aria-label="恢复上次背景照片"><image src="{{lastBackgroundPhoto}}" mode="aspectFill"/>恢复上次背景</button>
+          <text>仅本机使用 · 居中裁剪</text>
+        </view>
+      </view>
+    </view>
+    <view class="drafts" wx:if="{{drafts.length}}">
+      <view class="draft" wx:for="{{drafts}}" wx:key="id">
+        <view class="draft-crop {{item.background === 'transparent' &amp;&amp; !item.backgroundPhoto ? 'blank-grid' : ''}}" style="background-color:{{item.background}}">
+          <image wx:if="{{item.backgroundPhoto}}" class="draft-photo" src="{{item.backgroundPhoto}}" mode="aspectFill"/>
+          <view class="draft-thumb sprite-thumb"><image src="{{item.image}}" style="{{item.imageStyle}}" mode="scaleToFill"/></view>
+        </view>
+        <text>{{item.label}}</text>
+        <button bindtap="removeDraft" data-index="{{index}}" aria-label="移除第 {{index+1}} 张">×</button>
+      </view>
+    </view>
+    <view class="set-line" wx:if="{{drafts.length}}"><text>导出这组 {{drafts.length}} 张表情</text><switch checked="{{exportSet}}" data-key="exportSet" color="#ef7324" bindchange="toggle"/></view>
+    <view class="actions">
+      <button class="secondary" bindtap="addDraft" disabled="{{busy || drafts.length >= 6}}">＋ 加入表情组 {{drafts.length}}/6</button>
+      <button class="primary" bindtap="generate" disabled="{{busy || !ready}}">{{exportSet &amp;&amp; drafts.length ? '生成这组表情' : '生成表情包'}} →</button>
+    </view>
+    <button class="foot" bindtap="reset">重置本张编辑</button>
+  </view>
+  <view wx:if="{{step === 4}}" class="export-panel enter">
+    <view class="success"><text>✓</text>表情做好啦</view>
+    <view class="result-grid {{results.length === 1 ? 'single-result' : ''}}">
+      <button wx:for="{{results}}" wx:key="path" class="result {{item.selected ? 'selected-result' : ''}}" bindtap="selectResult" data-index="{{index}}" aria-label="{{item.selected ? '取消选择' : '选择'}}第 {{index+1}} 张">
+        <image src="{{item.path}}" mode="widthFix"/><text class="tick" wx:if="{{item.selected}}">✓</text>
+      </button>
+    </view>
+    <view class="info"><text>PNG · 768 × 768</text><text>已选 {{selectedCount}} 张</text></view>
+    <view class="hint">{{sampleName}} AI 样例 · 自定义搭配</view>
+    <view class="save-actions">
+      <button class="primary" bindtap="savePng" disabled="{{busy || !selectedCount}}">保存表情</button>
+      <button class="secondary" bindtap="edit" disabled="{{busy}}">返回调整</button>
+      <button class="foot" bindtap="goHome" disabled="{{busy}}">返回封面</button>
+    </view>
+  </view>
+  <view wx:if="{{error}}" class="error">{{error}}<button wx:if="{{step === 1}}" bindtap="retryPhoto">重试加载</button></view>
+
+  </view>
+  <view wx:if="{{transition}}" class="overlay quiet-loading" catchtouchmove="ignoreMove">
+    <view wx:if="{{styleError}}" class="dialog enter" role="alert">
+      <view>{{styleError}}</view>
+      <button class="primary" bindtap="retryStyle">重新加载</button>
+      <button class="foot" bindtap="cancelTransition">返回照片</button>
+    </view>
+    <view wx:elif="{{transition === 2}}" class="paw-wrap" role="button" aria-label="{{skipped ? '正在加载画风' : '正在加载画风，点击跳过动画'}}" bindtap="skipTransition">
+      <view class="orbit"><view class="satellite"/></view>
+      <view class="paw">
+        <view class="toe toe-a"/><view class="toe toe-b"/><view class="toe toe-c"/><view class="toe toe-d"/><view class="pad"/>
+      </view>
+      <view class="glint shine-a"/><view class="glint shine-b"/>
+    </view>
+    <view wx:elif="{{transition === 3}}" class="scene" role="button" aria-label="正在准备表情搭配，点击跳过动画" bindtap="skipTransition">
+      <view class="mini-sticker mini-{{index}}" wx:for="{{transitionCards}}" wx:key="key">
+        <view class="sprite-thumb"><image src="{{item.image}}" style="{{item.imageStyle}}" mode="scaleToFill"/></view>
+      </view>
+      <view class="glint shine-a"/><view class="glint shine-b"/>
+    </view>
+    <view wx:else class="mail-scene" role="button" aria-label="{{skipped ? '正在合成表情' : '正在合成表情，点击跳过动画'}}" bindtap="skipTransition">
+      <view class="envelope">
+        <view class="open-flap"/>
+        <view class="mail-sticker">
+          <view class="sprite-thumb"><image src="{{transitionCards[0].image}}" style="{{transitionCards[0].imageStyle}}" mode="scaleToFill"/></view>
+        </view>
+        <view class="pocket"><view class="mail-left"/><view class="mail-right"/><view class="mail-front"/></view>
+        <view class="closed-flap"/><view class="mail-seal"/>
+      </view>
+      <view class="glint shine-a"/><view class="glint shine-b"/><view class="glint shine-c"/>
+    </view>
+  </view>
+  <view wx:elif="{{busy &amp;&amp; !showPrivacy}}" class="overlay" catchtouchmove="ignoreMove">
+    <view class="dialog enter"><view>{{busyText}}</view><progress wx:if="{{canCancel}}" percent="{{progress}}" activeColor="{{accent}}" stroke-width="4"/><button wx:if="{{canCancel}}" class="foot" bindtap="cancelExport">取消</button></view>
+  </view>
+  <view class="overlay" wx:if="{{showPrivacy}}" catchtouchmove="ignoreMove">
+    <view class="dialog enter">
+      <view>照片使用说明</view><view class="hint">预览照片仅在当前设备读取，不上传服务器。选图和保存相册需要你的授权。</view>
+      <button class="foot" bindtap="openPrivacy">查看隐私保护指引</button>
+      <button id="agree-privacy" class="primary" open-type="agreePrivacyAuthorization" bindagreeprivacyauthorization="agreePrivacy">同意并继续</button>
+      <button class="foot" bindtap="rejectPrivacy">暂不使用</button>
+    </view>
+  </view>
+</view>
