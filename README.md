@@ -1,6 +1,6 @@
 # Petpet 宠物表情工坊
 
-[打开网页版](https://petpet-sticker-studio.coralwren16.chatgpt.site/)
+[打开网页版](https://wzqwzq519.github.io/petpet-sticker-studio/)
 
 Petpet 是一个宠物表情包制作工具的交互原型，包含微信小程序和可直接在浏览器里使用的网页版本。
 
