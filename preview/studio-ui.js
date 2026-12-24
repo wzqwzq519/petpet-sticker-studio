@@ -28,11 +28,10 @@ const photos=[['exotic','加菲猫'],['cat','橘猫'],['dog','边牧小狗'],['b
 const backgrounds=[['#FFFCF4','奶油白'],['#FFFFFF','纯白'],['#FFF0D9','杏黄'],['transparent','透明']];
 const inks=['#596069','#EF7324','#38894C','#D94D62','#5677C8','#8360B0','#FFFFFF'];
 function soundBtn(){const on=window.PetSound?.enabled()??true;return `<button data-do="sound" class="round sound" aria-label="${on?'关闭':'开启'}音效" aria-pressed="${on}">${icon(on?'sound':'mute')}</button>`}
-function nav(){return `<nav class="nav"><button class="round back" data-do="back" aria-label="返回上一步">${icon('back')}</button><img class="brand" src="ui/petpet.webp" alt="Petpet"><div class="actions">${soundBtn()}<button class="round" data-do="about" aria-label="关于预览">${icon('info')}</button></div></nav>`}
+function nav(){return `<nav class="nav"><button class="round back" data-do="back" aria-label="返回上一步">${icon('back')}</button><img class="brand" src="../miniprogram/assets/petpet-mark.png" alt="Petpet"><div class="actions">${soundBtn()}<button class="round" data-do="about" aria-label="关于预览">${icon('info')}</button></div></nav>`}
 function steps(){return `<div class="steps" aria-label="表情制作进度">${['照片','风格','搭配','保存'].map((x,i)=>`<button class="step ${state.step>i+1?'done':''}" data-step="${i+1}" ${i+1===state.step?'aria-current="step"':''} ${i+1>state.step?'disabled':''}><i>${state.step>i+1?icon('tick'):i+1}</i>${x}</button>`).join('')}</div>`}
 function photosUI(){return photos.map(([id,name])=>`<button class="sample" data-sample="${id}" aria-label="使用${name}参考照片体验" aria-pressed="${!!rawPhoto&&state.source==='reference'&&state.sample===id}"><span><img src="ui/${id}.webp" alt=""></span>${name}</button>`).join('')}
 function uploadUI(){return `
-  <div class="heading"><img class="photo-art" src="../miniprogram/assets/photo-heading.png" alt="从它的日常开始"><p>一张照片，留下它独有的小模样。</p></div>
   <div class="stage photo-stage ${rawPhoto?'has-photo':''}">
     <canvas id="main" width="512" height="512" aria-label="宠物照片"></canvas>
     ${rawPhoto?`<button class="photo-change" data-do="upload">${icon('camera')}更换照片</button>`:`<button class="upload-trigger" data-do="upload" aria-label="上传宠物照片"><span>${icon('camera')}${icon('add')}</span><b>选择一张宠物照片</b><small>最好能看清脸蛋和毛色</small></button>`}
@@ -44,8 +43,7 @@ function characterUI(){
  const style=R.styles.find(p=>p.id===state.style);
  if(!R.canCreate(state))return `<div class="stage photo-stage has-photo"><canvas id="main" width="512" height="512" aria-label="你的照片"></canvas></div>
  <div class="pending"><b>这张照片还没有卡通形象</b><p>体验版暂时不能实时生成新照片。选一只参考宠物，就能试试它的四种画风。</p></div><div class="examples">${photosUI()}</div><button class="secondary" data-do="back">重新选图</button>`;
- return `<div class="heading"><img class="style-art" src="../miniprogram/assets/style-heading.png" alt="选择最喜欢的风格吧！"></div>
- <div class="identity"><img src="${esc(photoURL||sourceURL())}" alt="参考照片"><button class="subtle" data-do="back">换一张</button></div>
+ return `<div class="identity"><img src="${esc(photoURL||sourceURL())}" alt="参考照片"><button class="subtle" data-do="back">换一张</button></div>
  <div class="stage character-stage"><canvas id="main" width="512" height="512" aria-label="${style.name}形象预览"></canvas><button class="compare" data-do="compare" aria-pressed="false">${icon('swap')}看原图</button></div>
  <div class="style-grid" aria-label="选择画风">${R.styles.map(s=>`<button class="style-option" data-style="${s.id}" aria-pressed="${state.style===s.id}"><div style="background:${s.color}"><canvas width="180" height="180" data-style-thumb="${s.id}"></canvas></div><b>${s.name}</b></button>`).join('')}</div>
  <div class="error" id="asset-error" role="alert"></div><button data-do="retry" class="subtle" hidden>重试加载</button>
@@ -99,7 +97,7 @@ function editUI(){
  <div class="export-bar"><button class="secondary" data-do="add" ${drafts.length>=6?'disabled':''}>${icon('plus')}加入表情组</button><button class="primary" data-do="generate">${icon('sparkle')}<span>${generateLabel()}</span></button></div>
  </div>`
 }
-function resultUI(){return `<div class="congrats"><em>${icon('tick')}</em><h2>表情做好啦！</h2><p>把这一刻，放进聊天里。</p></div>
+function resultUI(){return `<div class="congrats" role="img" aria-label="生成成功"><em>${icon('tick')}</em></div>
  <div class="results ${results.length===1?'single':''}">${results.map((r,i)=>`<button class="result" data-result="${i}" aria-pressed="${selected.has(i)}" aria-label="选择第 ${i+1} 张表情"><img src="${r.url}" alt="${esc(r.caption||'无文字表情')}"><i>${icon('tick')}</i></button>`).join('')}</div>
  <div class="export-info"><span>PNG · 768 × 768</span><span id="count">已选 ${selected.size} / ${results.length} 张</span></div>
  <div class="save-actions">

@@ -13,12 +13,12 @@ def single(s,old,new):
     return s.replace(old,new)
 
 mime={'.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.woff':'font/woff','.wav':'audio/wav','.svg':'image/svg+xml'}
-assets=['assets/cover.png','assets/entry-static.png','assets/cover-static.png','assets/photo-heading.png','assets/style-heading.png','cover-art/assets/cover-room.png','caption-font/rounded.woff']
+assets=['assets/cover.png','assets/entry-static.png','assets/cover-static.png','assets/petpet-mark.png','cover-art/assets/cover-room.png','caption-font/rounded.woff']
 assets.extend(f'{sample}-{style}/atlas.png' for sample in ['style','dog','bird','exotic'] for style in ['illustration','crayon','pixel','flat'])
 assets.extend(str(f.relative_to(mp)) for f in sorted(mp.glob('sample-*/*')) if f.is_file() and f.suffix in {'.png','.jpg'})
 files={k:mp/k for k in assets}
 files.update({'ui/'+f.name:f for f in sorted((web/'ui').iterdir()) if f.suffix in mime})
-assert len(assets)==28 and len(files)==35,files.keys()
+assert len(assets)==27 and len(files)==33,files.keys()
 data={k:[mime[f.suffix],base64.b64encode(f.read_bytes()).decode('ascii')] for k,f in files.items()}
 def uri(k):
     return 'data:'+data[k][0]+';base64,'+data[k][1]
@@ -60,7 +60,7 @@ def embed(m):
         js=single(js,"const response=await fetch('../miniprogram'+filePath);\n   if(!response.ok)continue;\n   const a=new Uint8Array(await file.arrayBuffer()),b=new Uint8Array(await response.arrayBuffer());","const a=new Uint8Array(await file.arrayBuffer()),b=PetpetFiles.bytes(filePath.slice(1));")
     if name in {'studio-ui.js','app.js'}:
         js,n=re.subn(r'src="((?:\.\./miniprogram/|ui/)[^"]+)"',srcref,js)
-        assert n==({'app.js':3,'studio-ui.js':5}[name]),(name,n)
+        assert n==({'app.js':3,'studio-ui.js':3}[name]),(name,n)
     assert not re.search(r'</script|fetch\(|\.\./miniprogram/|src="ui/',js,re.I),name
     return '<script>\n'+js+'\n</script>'
 

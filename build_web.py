@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """从网页源码和共享素材生成可在静态网站上部署的 dist 文件夹。"""
+from hashlib import sha256
 from pathlib import Path
 from shutil import copyfile
 
@@ -9,7 +10,7 @@ web = root / 'preview'
 mini = root / 'miniprogram'
 sources = [
     'assets/cover.png', 'assets/cover-static.png', 'assets/entry-static.png',
-    'assets/photo-heading.png', 'assets/style-heading.png',
+    'assets/petpet-mark.png',
     'cover-art/assets/cover-room.png', 'caption-font/rounded.woff', 'caption-font/OFL.txt',
     'vendor/opentype.js', 'vendor/opentype-LICENSE.txt'
 ]
@@ -40,4 +41,11 @@ for filename in sources:
     dest = target / 'miniprogram' / filename
     dest.parent.mkdir(parents=True, exist_ok=True)
     copyfile(mini / filename, dest)
+# Use fresh UI assets even if the in-app browser cached the previous version.
+index = target / "index.html"
+markup = index.read_text(encoding="utf-8")
+for asset in ("style.css", "studio-ui.js"):
+    version = sha256((target / asset).read_bytes()).hexdigest()[:12]
+    markup = markup.replace(f'"{asset}"', f'"{asset}?v={version}"')
+index.write_text(markup, encoding="utf-8")
 print('静态网页已生成', target)

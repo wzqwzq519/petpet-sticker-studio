@@ -3,7 +3,7 @@
   <view class="nav">
     <button class="back" bindtap="back" disabled="{{busy}}" aria-label="返回上一步">‹</button>
     <button class="audio {{soundOn ? 'audio-on' : ''}}" bindtap="toggleSound" aria-label="{{soundOn ? '关闭音效' : '打开音效'}}">♪ {{soundOn ? '音效开' : '音效关'}}</button>
-    <view class="brand-art"><image src="/assets/cover.png" mode="widthFix"/></view>
+    <image class="brand-art" src="/assets/petpet-mark.png" mode="aspectFit" aria-label="Petpet"/>
   </view>
   <view class="steps">
     <view wx:for="{{stepLabels}}" wx:key="*this" class="step {{step === index+1 ? 'active' : ''}} {{step > index+1 ? 'done' : ''}}">
@@ -11,13 +11,6 @@
     </view>
   </view>
 
-  <view wx:if="{{step === 1}}" class="step-heading enter">
-    <image class="photo-heading-art" src="/assets/photo-heading.png" mode="aspectFit" aria-label="从它的日常开始"/>
-    <text class="subtitle">一张照片，留下它独有的小模样。</text>
-  </view>
-  <view wx:elif="{{step === 2}}" class="step-heading enter">
-    <image class="style-heading-art" src="/assets/style-heading.png" mode="aspectFit" aria-label="选择最喜欢的风格吧！"/>
-  </view>
   <view wx:if="{{step === 2}}" class="identity-strip enter">
     <image src="{{photoPath}}" mode="aspectFill" aria-label="原始照片"/>
     <button bindtap="back" disabled="{{busy}}">换一张</button>
@@ -145,7 +138,7 @@
     <button class="foot" bindtap="reset">重置本张编辑</button>
   </view>
   <view wx:if="{{step === 4}}" class="export-panel enter">
-    <view class="success"><text>✓</text>表情做好啦</view>
+    <view class="success" aria-label="生成成功"><text>✓</text></view>
     <view class="result-grid {{results.length === 1 ? 'single-result' : ''}}">
       <button wx:for="{{results}}" wx:key="path" class="result {{item.selected ? 'selected-result' : ''}}" bindtap="selectResult" data-index="{{index}}" aria-label="{{item.selected ? '取消选择' : '选择'}}第 {{index+1}} 张">
         <image src="{{item.path}}" mode="widthFix"/><text class="tick" wx:if="{{item.selected}}">✓</text>

@@ -10,7 +10,6 @@ button:disabled{cursor:default}
 button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #e89239;outline-offset:2px}
 [hidden]{display:none!important}
 .ico{display:block;flex-shrink:0;pointer-events:none}
-.brand{mix-blend-mode:multiply;object-fit:contain}
 .examples{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
 .sample{flex-direction:column;font-size:12px;line-height:1.6;gap:7px;white-space:nowrap}
 .sample span{display:block;position:relative;width:100%;padding:3px;border-radius:17px;background:white;box-shadow:0 1px 7px #65402612;transition:transform .26s var(--spring),box-shadow .22s}
@@ -44,7 +43,7 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
 .round .ico{width:20px;height:20px}
 .back .ico{width:24px;height:24px}
 .sound[aria-pressed=true]{color:#c95913}
-.brand{width:81px;position:absolute;left:50%;transform:translateX(-50%);pointer-events:none}
+.brand{width:83px;height:auto;position:absolute;left:50%;transform:translateX(-50%);pointer-events:none}
 .nav .actions{gap:0}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);padding:0 1px;flex-shrink:0;margin:0 0 10px;position:relative}
 .steps:before{content:'';position:absolute;top:50%;left:11%;right:11%;border-top:1px dashed #d9d2c4}
@@ -55,12 +54,7 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
 .step.done i{background:#ffedd6;color:#dc6318}
 .step.done .ico{width:14px;height:14px;stroke-width:3}
 .body{display:flex;flex:1 0 auto;flex-direction:column;align-items:stretch;gap:14px}
-.heading{text-align:center;margin:clamp(8px,2.4cqh,24px) 0 6px}
-.heading p,.hint,.pending p,.congrats p,.loading-center p{font-size:13px;color:#766f61;line-height:1.6;text-align:center}
-.heading p{margin-top:12px}
-.heading img{margin:auto}
-.photo-art{width:62%;max-width:230px}
-.style-art{width:78%;max-width:288px}
+.hint,.pending p,.loading-center p{font-size:13px;color:#766f61;line-height:1.6;text-align:center}
 .primary,.secondary{border-radius:16px;min-height:49px;font-size:15px;font-weight:600;letter-spacing:.3px;width:100%;padding:9px 10px;flex-shrink:0}
 .primary{color:white;background:var(--orange);box-shadow:0 3px 0 #d85e14,0 5px 13px #ef732421}
 .primary:not(:disabled):hover{background:#f4812c}
@@ -71,6 +65,7 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
 .forward{margin-top:auto;margin-bottom:4px}
 .stage{position:relative;overflow:hidden;display:grid;place-items:center}
 .photo-stage{background:#fff7e8;border-radius:26px;min-height:190px;height:clamp(200px,38cqh,324px);border:1.7px dashed #efbc82;transition:background .22s}
+.step-1 .photo-stage{flex:1 0 190px}
 .photo-stage:has(.upload-trigger:hover){background:#fff2db}
 .photo-stage canvas,.character-stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .photo-stage:not(.has-photo) canvas{visibility:hidden}
@@ -281,11 +276,10 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
 @keyframes seal-bounce{0%{transform:translateY(-12px)}68%{transform:translateY(-57px) scale(.98)}100%{transform:translateY(-51px)}}
 @container (max-height:620px){.export-bar{background:var(--paper);box-shadow:0 -6px 6px var(--paper);padding:7px 0}}
 /* Output and transient feedback */
-.congrats{text-align:center;margin:12px 0}
-.congrats em{display:grid;place-items:center;margin:0 auto 10px;background:#e5f4e3;border-radius:50%;color:var(--leaf);width:50px;height:50px;animation:bloom .45s var(--spring)}
+.congrats{margin:8px 0 0}
+.congrats em{display:grid;place-items:center;margin:0 auto;background:#e5f4e3;border-radius:50%;color:var(--leaf);width:50px;height:50px;animation:bloom .45s var(--spring)}
 .congrats em svg{width:28px;height:28px;stroke-width:3}
 h2{font-weight:680;font-size:22px}
-.congrats p{margin-top:5px}
 .results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:auto 0}
 .results:not(.single):has(.result:nth-child(3)){width:min(100%,max(284px,54cqh));margin-inline:auto}
 .result{position:relative;border-radius:17px;overflow:hidden;background:white;border:2px solid var(--line);animation:soft-in .37s both}
@@ -295,7 +289,7 @@ h2{font-weight:680;font-size:22px}
 .result[aria-pressed=true]{border-color:var(--orange)}
 .result[aria-pressed=true] i{color:white;border:0;background:var(--orange)}
 .result i .ico{width:17px;height:17px;stroke-width:3}
-.results.single{display:block;width:min(100%,45cqh);margin:auto}
+.results.single{display:block;width:min(100%,52cqh);margin:auto}
 .save-actions{display:grid;grid-template-columns:48px 48px 1fr;align-items:center;gap:8px;position:sticky;bottom:0;background:var(--cream);box-shadow:0 -8px 14px 3px var(--cream);padding:6px 0 4px;z-index:1}
 .save-secondary{flex-direction:column;min-height:48px;color:var(--leaf);font-size:12px;gap:3px;font-weight:530;border-radius:14px}
 .save-secondary:hover{background:#eaf1e5}
@@ -327,13 +321,12 @@ dialog .close{position:absolute;top:8px;right:8px;font-size:23px}
 .color-hue::-webkit-slider-thumb{appearance:none;width:22px;height:22px;box-shadow:0 1px 4px #0004;border:3px solid white;border-radius:50%}
 .color-hue::-moz-range-thumb{width:19px;height:19px;border:3px solid white;border-radius:50%;background:transparent}
 @container (max-height:740px){
- .nav{min-height:44px}.step{min-height:34px}.steps{margin-bottom:3px}.heading{margin:8px 0 2px}.body{gap:10px}.editor-meta{height:35px}
+ .nav{min-height:44px}.step{min-height:34px}.steps{margin-bottom:10px}.body{gap:10px}.editor-meta{height:35px}
  .step-3 .body{gap:0}.caption-hint{margin:3px 0 7px}.artboard{width:min(100%,clamp(168px,calc(100cqh - 457px),281px))}
  .editor-stage{min-height:168px}.toolbox{padding-top:7px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
  #choices{margin:7px 0 10px;--shelf:154px}
  .primary,.secondary{min-height:45px}.congrats{margin:4px 0}.congrats em{width:38px;height:38px}
  .adjust{min-height:31px}.tools button{min-height:37px}
- .step-2 .heading{margin-bottom:4px}
  .step-3:has(.tray:not(:empty)) .artboard{width:min(100%,clamp(156px,calc(100cqh - 502px),256px))}
  .tray{margin:7px 0 8px}
 }
